@@ -78,7 +78,7 @@ document.addEventListener('click',e=>{if(!nav.contains(e.target))setMenu(false)}
 /* =========================================================
    HERO TITLE — VISTAARA built on site
    road roller paves → blueprint outlines → tower crane lowers each 3D letter
-   → INFRA CONSULTANTS types out → golden light runs round the letter edges
+   → INFRA CONSULTANTS types out
 ========================================================= */
 (()=>{
   const T='VISTAARA', host=$('brand-build'), hero=host.closest('.hero'), measure=hero.querySelector('.brand-big');
@@ -103,10 +103,6 @@ document.addEventListener('click',e=>{if(!nav.contains(e.target))setMenu(false)}
     const g=G=geometry(), {u,W,H,B,depth,roadTop,roadH,xs,ws,jibY,capTop}=g;
     host.replaceChildren();
     const svg=sv('svg',{class:'brand-svg',width:W,height:H,viewBox:`0 0 ${W} ${H}`},host);
-    const defs=sv('defs',{},svg);
-    const grad=sv('linearGradient',{id:'goldLine',gradientUnits:'userSpaceOnUse',x1:0,y1:0,x2:W,y2:0},defs);
-    [['0','#ffd36b'],['.5','#ffffff'],['1','#ffc23d']].forEach(([o,c])=>sv('stop',{offset:o,'stop-color':c},grad));
-    const f=sv('filter',{id:'goldGlow',x:'-20%',y:'-20%',width:'140%',height:'140%'},defs);sv('feGaussianBlur',{stdDeviation:1.6*u},f);
     const txt=(ch,x,y,attrs,parent)=>{const t=sv('text',{x,y,...attrs},parent);t.style.font=g.font;t.textContent=ch;return t};
 
     // road with lane markings (stays as the base of the name)
@@ -129,15 +125,6 @@ document.addEventListener('click',e=>{if(!nav.contains(e.target))setMenu(false)}
       sv('line',{x1:cx,y1:capTop-6*u,x2:cx+ws[i]*.32,y2:capTop,stroke:LIGHT,'stroke-width':.5*u},rig);
       sv('rect',{x:cx-1.6*u,y:capTop-7.6*u,width:3.2*u,height:2*u,rx:.6*u,fill:GOLD},rig);
       lg.rig=rig;lg.cx=cx;return lg;
-    });
-
-    // golden light that runs round every letter edge
-    g.flow=sv('g',{opacity:0},svg);
-    xs.forEach((x,i)=>{
-      const dash=`${16*u} ${74*u}`;
-      const glow=txt(T[i],x,B,{fill:'none',stroke:'#ffcf5a','stroke-width':3*u,'stroke-opacity':.55,'stroke-dasharray':dash,'stroke-linejoin':'round',filter:'url(#goldGlow)'},g.flow);
-      const core=txt(T[i],x,B,{fill:'none',stroke:'url(#goldLine)','stroke-width':Math.max(1.4,1.1*u),'stroke-dasharray':dash,'stroke-linejoin':'round'},g.flow);
-      if(!reduceMotion)[glow,core].forEach(t=>t.animate([{strokeDashoffset:0},{strokeDashoffset:-90*u}],{duration:2600,iterations:Infinity,iterationStart:i*.37%1}));
     });
 
     // road roller
@@ -181,7 +168,6 @@ document.addEventListener('click',e=>{if(!nav.contains(e.target))setMenu(false)}
     const g=G;
     g.roller.remove();g.crane.remove();g.wire.forEach(w=>w.remove());
     g.letters.forEach(l=>{l.rig.remove();l.style.opacity=1});
-    g.flow.setAttribute('opacity',1);
     if(!reduceMotion)g.lane.animate([{strokeDashoffset:0},{strokeDashoffset:-9*g.u}],{duration:900,iterations:Infinity});
     hero.classList.add('built');built=true;
   }
@@ -228,7 +214,6 @@ document.addEventListener('click',e=>{if(!nav.contains(e.target))setMenu(false)}
     if(built)return;
     await crane.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateY(${-30*u}px)`}],{duration:500,easing:'ease-in',...fx}).finished;
     if(built)return;
-    g.flow.animate([{opacity:0},{opacity:1}],{duration:700,fill:'forwards'});
     finalState();
   }
 
