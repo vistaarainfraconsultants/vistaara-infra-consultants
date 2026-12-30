@@ -242,30 +242,6 @@ document.addEventListener('click',e=>{if(!nav.contains(e.target))setMenu(false)}
   });
 })();
 
-/* ---------- hero: featured project panel (facts from each project.json) ---------- */
-const featured=[
-  {t:'Mysuru Elevated Corridor',s:'Elevated flyovers & grade separators · DPR',l:'Mysore City Limits, Karnataka',text:'DPR',u:'URBAN',
-   scope:['Traffic surveys','Feasibility','Structural design','Pavement design','Land acquisition','BOQ & tender']},
-  {t:'NH-69 Sira – Byrenahalli',s:'4-lane widening · DPR · EPC',l:'Tumakuru District, Karnataka',n:52.6,dec:1,u:'KM CORRIDOR',
-   scope:['Survey','Alignment','Bypasses','DPR']},
-  {t:'SH-34 High-Level Bridge',s:'Dadgi River · Bhalki Taluka',l:'Bidar District, Karnataka',n:150,dec:0,u:'M BRIDGE',
-   scope:['Hydrology','Bridge design','Drawings','DPR']},
-  {t:'FWD Testing · CRIF 2026–27',s:'Pavement evaluation studies',l:'5 divisions, Karnataka',n:5,dec:0,u:'DIVISIONS',
-   scope:['FWD','NSV inventory','CBR','Reporting']}];
-const segs=document.querySelectorAll('.seg button');
-function showFeatured(i){
-  const d=featured[i];
-  segs.forEach(b=>{const on=+b.dataset.i===i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  $('p-title').textContent=d.t;$('p-sub').textContent=d.s;$('p-loc').textContent=d.l;$('p-unit').textContent=d.u;
-  if(!reduceMotion)$('ring').animate([{strokeDashoffset:264},{strokeDashoffset:0}],{duration:1400,easing:'cubic-bezier(.16,1,.3,1)'});
-  $('p-scope').replaceChildren(...d.scope.map((s,k)=>el('span',{style:`animation-delay:${k*90}ms`},s)));
-  const e=$('p-num');
-  if(d.text||reduceMotion){e.textContent=d.text||d.n.toFixed(d.dec);return}
-  let t0;const f=t=>{t0??=t;const q=Math.min((t-t0)/1200,1);e.textContent=(d.n*(1-Math.pow(1-q,4))).toFixed(d.dec);if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f);
-}
-segs.forEach(b=>b.addEventListener('click',()=>showFeatured(+b.dataset.i)));
-showFeatured(0);
-
 /* ---------- services filter + process rail ---------- */
 document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
