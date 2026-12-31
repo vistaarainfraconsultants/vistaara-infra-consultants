@@ -10,7 +10,7 @@ window.VISTAARA_CONTENT = {
   "images/Employee_06_Mr AMAR VILASPURE_Draftsman (Structures).jpeg",
   "images/Employee_07_Mr HARSHA S_Senior Draftsman (Highways).png",
   "images/Employee_08_Mr NITHIN B G_Structural Design Engineer.jpg",
-  "images/Employee_09_Mrs VIJAYA LAXMI_Structural Engineer.png",
+  "images/Employee_09_Mrs VIJAYA LAXMI_Structural Design Engineer.png",
   "images/Employee_10_Mr ANIL KUMAR A B_Structural Design Engineer.jpeg",
   "images/Employee_11_Mrs MEGHA B V_Technical Manager.png",
   "images/Employee_12_Mr NARASIMHAMURTHY H_Highway Design Engineer.png",
